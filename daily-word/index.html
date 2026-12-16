@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4eee5">
+<title>The Daily Word | Liminal Light Wellness</title>
+<style>
+:root{--paper:#f4eee5;--card:#fffdf9;--ink:#3d352d;--muted:#786d61;--gold:#927653;--line:#ded3c4;--deep:#66513c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+main{width:min(100% - 28px,620px);margin:0 auto;padding:26px 0 42px}
+header{text-align:center;padding:14px 8px 22px}
+.brand{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(34px,8vw,49px);font-weight:400;letter-spacing:-.035em;margin:13px 0 8px}
+.subtitle{font-size:16px;line-height:1.55;color:var(--muted);max-width:410px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,32px);box-shadow:0 12px 35px #51412b0b}
+.step-label{font:600 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+h2{font-size:25px;font-weight:400;line-height:1.25;margin:0 0 9px}
+.intro{font-size:15px;line-height:1.55;color:var(--muted);margin:0 0 22px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{appearance:none;border:1px solid var(--line);background:#fffdfa;color:var(--ink);border-radius:14px;padding:15px 13px;text-align:left;cursor:pointer;min-height:90px;transition:.18s ease;font:inherit}
+.choice strong{display:block;font-size:17px;font-weight:400;margin-bottom:5px}
+.choice span{display:block;font:12px/1.4 Arial,sans-serif;color:var(--muted)}
+.choice:hover,.choice:focus-visible{border-color:var(--gold);outline:2px solid #92765333;outline-offset:2px}
+.choice[aria-pressed="true"]{background:#eee5d9;border-color:var(--gold)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button.primary,button.secondary{border-radius:999px;padding:14px 21px;cursor:pointer;font:600 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.primary{background:var(--deep);color:white;border:1px solid var(--deep);flex:1}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:transparent;color:var(--deep);border:1px solid var(--line)}
+.result{display:none;margin-top:18px;animation:rise .35s ease}
+.result.show{display:block}
+.word-card{background:#f1e9de;border:1px solid #e0d3c2;border-radius:18px;padding:26px 21px;text-align:center}
+.eyebrow{font:600 10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+.word{font-size:clamp(34px,9vw,48px);font-weight:400;letter-spacing:.025em;margin:13px 0 7px;overflow-wrap:anywhere}
+.tagline{font-size:17px;font-style:italic;color:#665748;margin:0 0 19px}
+.rule{height:1px;background:#d7c8b6;margin:17px auto;max-width:90px}
+.copy{font-size:14px;line-height:1.7;color:#51463b;margin:0 auto;max-width:460px}
+.block{margin-top:19px;text-align:left}
+.block h3{font:600 10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:0 0 7px}
+.block p{font-size:15px;line-height:1.65;margin:0;color:#51463b}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;color:#938779;font:11px/1.6 Arial,sans-serif;padding:22px 12px 0}
+.small-note{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:15px 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:390px){.choices{grid-template-columns:1fr}.choice{min-height:0}.actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">Liminal Light Wellness</div>
+  <h1>The Daily Word</h1>
+  <p class="subtitle">A small moment of reflection to take with you.</p>
+</header>
+
+<section class="panel" aria-labelledby="question">
+  <p class="step-label">A moment for yourself</p>
+  <h2 id="question">What would you like to make a little more room for?</h2>
+  <p class="intro">Choose the area that speaks to you today. Your word will offer a thought to carry beyond this moment.</p>
+  <div class="choices" id="choices" role="group" aria-label="Choose a theme">
+    <button class="choice" data-theme="release" aria-pressed="false"><strong>Letting go</strong><span>Release, acceptance and boundaries</span></button>
+    <button class="choice" data-theme="rest" aria-pressed="false"><strong>Rest &amp; renewal</strong><span>Slowing down and restoring</span></button>
+    <button class="choice" data-theme="growth" aria-pressed="false"><strong>Growth</strong><span>Change, courage and possibility</span></button>
+    <button class="choice" data-theme="clarity" aria-pressed="false"><strong>Clarity</strong><span>Perspective, intention and focus</span></button>
+    <button class="choice" data-theme="connection" aria-pressed="false"><strong>Connection</strong><span>Self, others and belonging</span></button>
+    <button class="choice" data-theme="presence" aria-pressed="false"><strong>Being present</strong><span>Awareness and the here and now</span></button>
+  </div>
+  <div class="actions">
+    <button class="primary" id="reveal" disabled>Reveal my word</button>
+  </div>
+  <p class="small-note">There is no right choice. Simply follow what feels relevant today.</p>
+</section>
+
+<section class="result" id="result" aria-live="polite" aria-labelledby="word">
+  <div class="word-card">
+    <div class="eyebrow">Your word for today</div>
+    <div class="word" id="word"></div>
+    <p class="tagline" id="tagline"></p>
+    <div class="rule"></div>
+    <p class="copy" id="meaning"></p>
+    <div class="block">
+      <h3>Your invitation</h3>
+      <p id="invitation"></p>
+    </div>
+    <div class="block">
+      <h3>Something to reflect on</h3>
+      <p id="reflection"></p>
+    </div>
+  </div>
+  <div class="result-actions">
+    <button class="primary" id="another">Draw another word</button>
+    <button class="secondary" id="startAgain">Choose another theme</button>
+  </div>
+</section>
+
+<footer>
+  Take what resonates. Leave what doesn't.<br>
+  Liminal Light Wellness · Barbados
+</footer>
+</main>
+<script>
+const words = {
+ release: [
+  {word:"Detachment",tag:"Caring without carrying everything.",meaning:"Detachment is the ability to loosen your emotional grip on what you cannot control. It is not indifference. It is making room to care without allowing every situation to consume you.",invitation:"Notice one thing you are trying to control. Consider what it would mean to give it a little more space today.",reflection:"What are you holding that may not be yours to carry?"},
+  {word:"Release",tag:"Making space by putting something down.",meaning:"Release is the conscious act of letting go of a thought, expectation or burden that no longer needs to occupy you. It does not erase what happened; it changes how tightly you hold it.",invitation:"When you notice yourself returning to something unhelpful, pause and gently redirect your attention.",reflection:"What could you put down, even temporarily?"},
+  {word:"Acceptance",tag:"Meeting reality without surrendering your agency.",meaning:"Acceptance means acknowledging what is true in this moment, rather than exhausting yourself resisting it. It does not mean approving of everything or giving up on change.",invitation:"Name one situation as it is, without adding what you wish it were. Then decide what is within your influence.",reflection:"Where might acceptance give you more energy to act?"},
+  {word:"Boundaries",tag:"Knowing where your responsibility ends.",meaning:"Boundaries are the limits that protect your time, energy, values and wellbeing. They help make room for relationships that are respectful and sustainable.",invitation:"Practise one clear, respectful no, or make one request that better protects your time or energy.",reflection:"Where would a little more clarity help you?"},
+  {word:"Surrender",tag:"Releasing the demand to control every outcome.",meaning:"Surrender is choosing to stop fighting what is beyond your control while remaining present to the choices that are yours to make. It is not passivity; it is a different relationship with uncertainty.",invitation:"Separate what you can influence from what you cannot. Give your attention to the first.",reflection:"What might change if you stopped trying to force an outcome?"}
+ ],
+ rest: [
+  {word:"Stillness",tag:"Allowing a pause to be enough.",meaning:"Stillness is a quality of quiet attention. It creates a little distance from constant activity so you can notice what is happening within and around you.",invitation:"Take two minutes today without filling the silence with a task, screen or conversation.",reflection:"What do you notice when you stop rushing to the next thing?"},
+  {word:"Restoration",tag:"Returning to yourself with care.",meaning:"Restoration is the process of replenishing what has been depleted. It can involve sleep, quiet, nourishment, movement, support or time away from demands.",invitation:"Choose one small action that genuinely replenishes you, rather than simply distracting you.",reflection:"What kind of rest would serve you best right now?"},
+  {word:"Ease",tag:"Choosing not to make everything harder.",meaning:"Ease is a way of approaching life with less unnecessary strain. It does not mean avoiding effort; it means noticing where pressure can be softened.",invitation:"Identify one task you could simplify, postpone or approach at a gentler pace.",reflection:"Where are you making things more difficult than they need to be?"},
+  {word:"Renewal",tag:"The possibility of beginning again.",meaning:"Renewal is the process of refreshing your energy, perspective or direction. It reminds us that a pause or change of course can be part of moving forward.",invitation:"Give one small part of your day a fresh start, without requiring yourself to fix everything at once.",reflection:"What would you like to renew in your life?"},
+  {word:"Nourishment",tag:"Giving yourself what helps you thrive.",meaning:"Nourishment is anything that supports your capacity to feel well and live fully. It includes food and rest, but also meaningful connection, learning, creativity and time outdoors.",invitation:"Make room for one thing that leaves you feeling genuinely replenished.",reflection:"What has been feeding your energy lately, and what has been draining it?"}
+ ],
+ growth: [
+  {word:"Courage",tag:"Moving with uncertainty, not waiting for its absence.",meaning:"Courage is the willingness to take a meaningful step even when you feel uncertain or uncomfortable. It is not the absence of fear; it is choosing what matters despite it.",invitation:"Take one manageable step towards something you have been putting off.",reflection:"What would you attempt if you did not need to feel completely ready?"},
+  {word:"Flourish",tag:"Creating the conditions to thrive.",meaning:"To flourish is to develop and thrive, not merely to get through the day. It involves making room for your strengths, interests, relationships and sense of purpose.",invitation:"Give a little time to something that helps you feel engaged, capable or alive.",reflection:"What conditions help you flourish?"},
+  {word:"Adaptability",tag:"Responding to change without losing yourself.",meaning:"Adaptability is the capacity to adjust your approach when circumstances shift. It allows you to remain open to new information while staying connected to what matters to you.",invitation:"If something does not go to plan today, pause before reacting and consider another route.",reflection:"What might become possible if you allowed your approach to change?"},
+  {word:"Possibility",tag:"Leaving room for what you have not considered yet.",meaning:"Possibility is the recognition that the present situation may not be the only available path. It invites curiosity before you decide that something cannot change.",invitation:"Ask yourself, 'What else might be possible here?' and give yourself time to consider the answer.",reflection:"Which assumption might be narrowing your view?"},
+  {word:"Resilience",tag:"Finding ways to respond and recover.",meaning:"Resilience is the capacity to navigate difficulty, draw on resources and recover over time. It is not about being unaffected or having to manage everything alone.",invitation:"Notice one resource, person or practice that helps you through challenging moments.",reflection:"What supports you when life asks more of you?"}
+ ],
+ clarity: [
+  {word:"Discernment",tag:"Knowing what deserves your attention.",meaning:"Discernment is the ability to assess a situation thoughtfully and distinguish what is useful, important or aligned with your values from what is not.",invitation:"Before saying yes or committing your energy, pause and ask whether it genuinely matters to you.",reflection:"What deserves more of your attention, and what deserves less?"},
+  {word:"Intention",tag:"Giving your actions a considered direction.",meaning:"An intention is a conscious purpose or guiding principle. It can help connect everyday choices to the way you want to live, rather than leaving the day entirely to habit.",invitation:"Choose one quality you want to bring to today, such as patience, honesty or curiosity.",reflection:"How do you want to show up in the moments ahead?"},
+  {word:"Perspective",tag:"Making room for another way of seeing.",meaning:"Perspective is the lens through which you interpret an experience. Shifting it does not deny your feelings; it can help you see more of the situation.",invitation:"When something feels fixed, consider one other explanation or point of view.",reflection:"What might you be missing from where you currently stand?"},
+  {word:"Simplicity",tag:"Returning to what matters most.",meaning:"Simplicity is the practice of reducing unnecessary complexity so that your time and energy can go towards what is meaningful.",invitation:"Choose one thing to remove, streamline or leave unfinished today.",reflection:"What would become clearer if you made things simpler?"},
+  {word:"Alignment",tag:"Bringing choices closer to your values.",meaning:"Alignment is the sense that your decisions and actions are consistent with what you believe matters. It can help you notice when your commitments no longer reflect your priorities.",invitation:"Review one commitment and ask whether it still fits your priorities.",reflection:"Where do your actions reflect your values, and where might they have drifted?"}
+ ],
+ connection: [
+  {word:"Reciprocity",tag:"Making room for mutual care.",meaning:"Reciprocity is an exchange in which care, effort or support can move in both directions. Healthy connection does not require every interaction to be equal, but it does make room for mutual consideration over time.",invitation:"Notice a relationship where support flows both ways, and consider how you can nurture that balance.",reflection:"Where do you feel met, as well as giving?"},
+  {word:"Compassion",tag:"Responding to difficulty with care.",meaning:"Compassion is the ability to recognise suffering and respond with kindness and a wish to help. It can be extended to others and to yourself.",invitation:"Speak to yourself about one difficulty today as you might speak to someone you care about.",reflection:"Where could a more compassionate response make a difference?"},
+  {word:"Reconnection",tag:"Returning to what matters to you.",meaning:"Reconnection is the act of renewing contact with a person, place, interest or part of yourself that has become distant or overlooked.",invitation:"Reach out, revisit an interest or spend a few moments with something that makes you feel connected.",reflection:"What or who would you like to reconnect with?"},
+  {word:"Presence",tag:"Giving this moment your attention.",meaning:"Presence is the practice of being attentive to what is happening now, rather than being entirely absorbed by what has passed or what might come next.",invitation:"During one conversation today, put distractions aside and listen fully.",reflection:"Who or what would benefit from more of your attention?"},
+  {word:"Belonging",tag:"Feeling able to be part of something as yourself.",meaning:"Belonging is the experience of being accepted and connected without having to hide essential parts of who you are. It can be found in relationships, communities and within yourself.",invitation:"Spend time in a place or with a person where you can feel at ease being yourself.",reflection:"Where do you feel most able to be yourself?"}
+ ],
+ presence: [
+  {word:"Awareness",tag:"Noticing before moving into reaction.",meaning:"Awareness is the ability to notice your thoughts, feelings, surroundings and responses. That pause can help you choose how to respond rather than simply running on habit.",invitation:"Pause once today and notice what is happening in your body, your thoughts and your surroundings, without judging it.",reflection:"What have you been experiencing without really noticing?"},
+  {word:"Equanimity",tag:"Meeting changing moments with steadiness.",meaning:"Equanimity is a balanced state of mind that allows you to experience life's ups and downs without being entirely swept away by them. It does not mean feeling nothing.",invitation:"When your day shifts unexpectedly, take a breath and give yourself a moment before responding.",reflection:"What helps you stay grounded when circumstances change?"},
+  {word:"Attention",tag:"Choosing where your mind rests.",meaning:"Attention is the act of directing your awareness towards something. What receives your attention can shape how you experience your day.",invitation:"Choose one ordinary activity and give it your full attention, even if only for a few minutes.",reflection:"Where has your attention been going, and is that where you want it?"},
+  {word:"Contentment",tag:"Recognising what is enough in this moment.",meaning:"Contentment is a sense of ease with what is present. It does not mean abandoning ambition; it means allowing yourself to appreciate what is here while still having room to grow.",invitation:"Notice one thing that is already enough for today. Let yourself appreciate it without immediately moving on.",reflection:"What is already good in your life that deserves to be noticed?"},
+  {word:"Curiosity",tag:"Approaching the moment with openness.",meaning:"Curiosity is a willingness to explore, ask questions and remain open to learning. It can loosen assumptions and make everyday experiences feel less automatic.",invitation:"Ask one genuine question today, or look at a familiar situation as though you are seeing it for the first time.",reflection:"What might you discover if you approached today with curiosity?"}
+ ]
+};
+const choices=[...document.querySelectorAll(".choice")];
+const reveal=document.getElementById("reveal");
+const result=document.getElementById("result");
+let selected=null,lastWord=null;
+choices.forEach(button=>button.addEventListener("click",()=>{
+ selected=button.dataset.theme;
+ choices.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+ reveal.disabled=false;
+ result.classList.remove("show");
+}));
+function draw(){
+ if(!selected)return;
+ const pool=words[selected].filter(item=>item.word!==lastWord);
+ const item=pool[Math.floor(Math.random()*pool.length)]||words[selected][0];
+ lastWord=item.word;
+ document.getElementById("word").textContent=item.word;
+ document.getElementById("tagline").textContent=item.tag;
+ document.getElementById("meaning").textContent=item.meaning;
+ document.getElementById("invitation").textContent=item.invitation;
+ document.getElementById("reflection").textContent=item.reflection;
+ result.classList.add("show");
+ result.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+reveal.addEventListener("click",draw);
+document.getElementById("another").addEventListener("click",draw);
+document.getElementById("startAgain").addEventListener("click",()=>{
+ result.classList.remove("show");
+ selected=null;lastWord=null;
+ choices.forEach(item=>item.setAttribute("aria-pressed","false"));
+ reveal.disabled=true;
+ document.getElementById("question").scrollIntoView({behavior:"smooth",block:"start"});
+});
+</script>
+</body>
+</html>
